@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Receiver Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">RECEIVER SPACE</p><h1>Find available food</h1><p class="muted">Search donations and claim the quantity you need.</p></div>
+<form method="GET" class="search-bar">
+    <input name="q" value="{{ q }}" placeholder="Search food name or category">
+    <input name="location" value="{{ location }}" placeholder="Filter by location">
+    <button class="button" type="submit">Search</button>
+    <a class="button secondary" href="{{ url_for('receiver_dashboard') }}">Reset</a>
+</form>
+{% if foods %}
+<div class="food-grid">
+{% for food in foods %}
+<article class="food-card">
+    <div class="food-icon">🍲</div><span class="tag">{{ food.category }}</span>
+    <h3>{{ food.name }}</h3><p>📍 {{ food.location }}</p>
+    <p>Available: <strong>{{ food.quantity }}</strong></p>
+    <small>Expires: {{ food.expiry.replace('T',' ') }}</small>
+    <form method="POST" action="{{ url_for('claim_food', food_id=food.id) }}" class="claim-form">
+        <input type="number" name="quantity" min="1" max="{{ food.quantity }}" placeholder="Quantity" required>
+        <button class="button full" type="submit">Claim Food</button>
+    </form>
+</article>
+{% endfor %}
+</div>
+{% else %}<div class="empty">No matching food is available right now.</div>{% endif %}
+<section class="panel history">
+    <h2>Your claim history</h2>
+    {% if claims %}
+    <div class="table-wrap"><table><thead><tr><th>Food</th><th>Quantity</th><th>Donor</th><th>Location</th><th>Claimed at</th></tr></thead><tbody>
+    {% for c in claims|reverse %}<tr><td>{{ c.food_name }}</td><td>{{ c.quantity }}</td><td>{{ c.donor }}</td><td>{{ c.location }}</td><td>{{ c.claimed_at.replace('T',' ') }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<p class="muted">You have not claimed any food yet.</p>{% endif %}
+</section>
+{% endblock %}

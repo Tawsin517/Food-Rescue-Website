@@ -1,0 +1,37 @@
+[
+    {
+        "id": "e173fbd6-3aba-4125-b8a0-7bc5ec6f4ccb",
+        "name": "Project Admin",
+        "username": "admin",
+        "password": "scrypt:32768:8:1$T4WSQGuptJsmgbqO$ee388276fb3d438dbb05b8c27b9a4b5575337b0ee8af03fda05c2c1ad0b5a1ac158a62df43a34ed8f01fb5640077bb712dc3475eb52d51b92cbae85f7c923453",
+        "role": "admin"
+    },
+    {
+        "id": "7e1cc3d2-b098-4e37-b908-25ceed24d0d8",
+        "name": "Tawsin Sultana",
+        "username": "tawsin",
+        "password": "scrypt:32768:8:1$2jnqw7mBXw1wLvHX$d9457f2cd4b67d9379efe86f0e2150d1c8e1c7eb327dc5bb75e4f7ee6adb4c252ac2e30cd6c58feb8244d6f0fa7f3bf2f45fea7a61ebb09b2e1e06ffba73244e",
+        "role": "donor"
+    },
+    {
+        "id": "d2713adc-afe3-4ceb-86a8-9cd8489602b8",
+        "name": "Sadia Rahman",
+        "username": "sadia",
+        "password": "scrypt:32768:8:1$cg06MZvong2wFvFz$5b701c625189b25017662974d704ab7f05db612d73b618380d63e1b58ea5714ec85969de73803ad2dad3a45204b9e8fdb209bc21e6d7cfb1252490f7ca964d82",
+        "role": "receiver"
+    },
+    {
+        "id": "f7e27fe1-7596-4772-815d-6c3083747f1b",
+        "name": "Fresh Bakery",
+        "username": "freshbakery",
+        "password": "scrypt:32768:8:1$4191H2vGvR9YvnM3$a131ffab5667e36b7c8709157bde6527ce4497ec8449294e9b7b832d80aa7dcc6e23b59d0cc26008b821d4e29a54c03126fb0164997edffa2d18f6908f71159a",
+        "role": "donor"
+    },
+    {
+        "id": "b361d714-97f8-430e-b17e-07d8350201f8",
+        "name": "Green Food Restaurant",
+        "username": "greenfood",
+        "password": "scrypt:32768:8:1$JnxsVQmkDNQFFZ8F$dca36a16e55c3942d6efdd775e21ce3cba9c7b40127174497e0e7fe68a6ac01d8a26d3fd7874555eda4e4b01226b906e9f5438e7e857ba58a2fe33aa029f4209",
+        "role": "donor"
+    }
+]

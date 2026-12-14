@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Register | Food Rescue{% endblock %}
+{% block content %}
+<div class="form-wrap">
+    <p class="eyebrow">CREATE AN ACCOUNT</p><h1>Join Food Rescue</h1>
+    <p class="muted">Choose how you want to participate.</p>
+    <form method="POST" class="form-card">
+        <label>Full name<input name="name" required maxlength="80" placeholder="Your name"></label>
+        <label>Username<input name="username" required maxlength="40" placeholder="Choose a username"></label>
+        <label>Password<input type="password" name="password" required minlength="6" placeholder="At least 6 characters"></label>
+        <label>Account type
+            <select name="role" required>
+                <option value="">Select your role</option>
+                <option value="donor">Donor — I want to donate food</option>
+                <option value="receiver">Receiver — I want to claim food</option>
+            </select>
+        </label>
+        <button class="button full" type="submit">Create Account</button>
+    </form>
+    <p class="center muted">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Food Rescue | Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">SAVE FOOD • HELP PEOPLE</p>
+        <h1>Good food deserves<br><span>a second chance.</span></h1>
+        <p class="hero-text">Connect people and organizations with surplus food to those who need it. Donate extra food, discover available donations, and help reduce food waste.</p>
+        <div class="actions">
+            <a class="button" href="{{ url_for('register') }}">Get Started</a>
+            <a class="button secondary" href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+    <div class="hero-art">🥬<br>🍞 🥕</div>
+</section>
+<section class="section-heading">
+    <div><p class="eyebrow">COMMUNITY DONATIONS</p><h2>Recently available food</h2></div>
+    <span class="count-badge">{{ food_count }} available listing(s)</span>
+</section>
+{% if foods %}
+<div class="food-grid">
+    {% for food in foods %}
+    <article class="food-card">
+        <div class="food-icon">🍱</div>
+        <span class="tag">{{ food.category }}</span>
+        <h3>{{ food.name }}</h3>
+        <p>📍 {{ food.location }}</p>
+        <p>Quantity: <strong>{{ food.quantity }}</strong></p>
+        <small>Expires: {{ food.expiry.replace('T', ' ') }}</small>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty">No food listings yet. Register as a donor to add the first donation.</div>
+{% endif %}
+<section class="steps">
+    <h2>How it works</h2>
+    <div class="step-grid">
+        <div><b>01</b><h3>Donate</h3><p>Donors list extra food with quantity, location and expiry.</p></div>
+        <div><b>02</b><h3>Discover</h3><p>Receivers search available food by name or location.</p></div>
+        <div><b>03</b><h3>Claim</h3><p>Receivers claim the quantity they need and arrange collection.</p></div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login | Food Rescue{% endblock %}
+{% block content %}
+<div class="form-wrap">
+    <p class="eyebrow">WELCOME BACK</p><h1>Login to your account</h1>
+    <form method="POST" class="form-card">
+        <label>Username<input name="username" required placeholder="Your username"></label>
+        <label>Password<input type="password" name="password" required placeholder="Your password"></label>
+        <button class="button full" type="submit">Login</button>
+    </form>
+    <p class="center muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <div class="hint"><strong>Demo admin:</strong> username <code>admin</code>, password <code>admin123</code>. Change this before presenting or sharing the project.</div>
+</div>
+{% endblock %}

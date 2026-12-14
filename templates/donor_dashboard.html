@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Donor Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">DONOR SPACE</p><h1>Your donations</h1><p class="muted">Add and manage the food you want to share.</p></div></div>
+<div class="dashboard-grid">
+<section class="panel">
+    <h2>＋ Add a food donation</h2>
+    <form method="POST" action="{{ url_for('add_food') }}" class="form-card compact">
+        <label>Food name<input name="name" required placeholder="e.g. Vegetable rice"></label>
+        <label>Category
+            <select name="category" required>
+                <option value="">Choose category</option>
+                {% for c in ["Cooked Food", "Bakery", "Fruits", "Vegetables", "Dairy", "Grains", "Other"] %}<option>{{ c }}</option>{% endfor %}
+            </select>
+        </label>
+        <label>Quantity (portions/items)<input type="number" name="quantity" min="1" required></label>
+        <label>Pickup location<input name="location" required placeholder="Area, city"></label>
+        <label>Expiry date and time<input type="datetime-local" name="expiry" min="{{ now }}" required></label>
+        <button class="button full" type="submit">Publish Donation</button>
+    </form>
+</section>
+<section class="panel">
+    <h2>Your food listings <span class="count-badge">{{ foods|length }}</span></h2>
+    {% if foods %}
+    <div class="listing-stack">
+    {% for food in foods %}
+        <article class="listing">
+            <div><span class="tag">{{ food.category }}</span><h3>{{ food.name }}</h3><p>{{ food.quantity }} available · 📍 {{ food.location }}</p><small>Expires {{ food.expiry.replace('T',' ') }}</small></div>
+            <form method="POST" action="{{ url_for('delete_food', food_id=food.id) }}" onsubmit="return confirm('Delete this food listing?');">
+                <button class="button danger small" type="submit">Delete</button>
+            </form>
+        </article>
+    {% endfor %}
+    </div>
+    {% else %}<div class="empty">You have not added any donations yet.</div>{% endif %}
+</section>
+</div>
+{% endblock %}

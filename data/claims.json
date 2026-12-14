@@ -1,0 +1,32 @@
+[
+    {
+        "id": "5f1af6c8-6d59-4511-950c-e19ed091f9d3",
+        "food_id": "1feefdd7-9e39-483b-9474-a0ed5ad3ae0a",
+        "food_name": "Biryani",
+        "receiver": "sadia",
+        "donor": "tawsin",
+        "quantity": 1,
+        "location": "Sylhet",
+        "claimed_at": "2026-12-09T13:28"
+    },
+    {
+        "id": "8204dc2d-d6d0-4c43-ad72-418b3ee3ae2a",
+        "food_id": "2500e7aa-954a-47ee-9071-45fa5dc33825",
+        "food_name": "Vegetable",
+        "receiver": "sadia",
+        "donor": "tawsin",
+        "quantity": 3,
+        "location": "Sylhet",
+        "claimed_at": "2026-12-09T13:29"
+    },
+    {
+        "id": "08c86431-4e34-4213-84aa-9ee3d70b5d17",
+        "food_id": "cbc61432-9599-4345-8f97-978db03b48e9",
+        "food_name": "Bread",
+        "receiver": "sadia",
+        "donor": "freshbakery",
+        "quantity": 1,
+        "location": "Sylhet",
+        "claimed_at": "2026-12-09T14:26"
+    }
+]

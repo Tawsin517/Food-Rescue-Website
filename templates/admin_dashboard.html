@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ADMINISTRATION</p><h1>Project overview</h1><p class="muted">A summary of registered users, food listings and claims.</p></div>
+<div class="stats-grid">
+    <div class="stat"><span>Total users</span><strong>{{ users|length }}</strong></div>
+    <div class="stat"><span>Donors</span><strong>{{ donor_count }}</strong></div>
+    <div class="stat"><span>Receivers</span><strong>{{ receiver_count }}</strong></div>
+    <div class="stat"><span>Food listings</span><strong>{{ foods|length }}</strong></div>
+    <div class="stat"><span>Total claims</span><strong>{{ claims|length }}</strong></div>
+    <div class="stat"><span>Items/portions claimed</span><strong>{{ total_claimed }}</strong></div>
+</div>
+<section class="panel history"><h2>All food listings</h2>
+<div class="table-wrap"><table><thead><tr><th>Food</th><th>Category</th><th>Quantity left</th><th>Donor</th><th>Location</th><th>Expiry</th></tr></thead><tbody>
+{% for f in foods %}<tr><td>{{ f.name }}</td><td>{{ f.category }}</td><td>{{ f.quantity }}</td><td>{{ f.donor }}</td><td>{{ f.location }}</td><td>{{ f.expiry.replace('T',' ') }}</td></tr>{% else %}<tr><td colspan="6">No food listings yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel history"><h2>All claims</h2>
+<div class="table-wrap"><table><thead><tr><th>Food</th><th>Receiver</th><th>Donor</th><th>Quantity</th><th>Claimed at</th></tr></thead><tbody>
+{% for c in claims|reverse %}<tr><td>{{ c.food_name }}</td><td>{{ c.receiver }}</td><td>{{ c.donor }}</td><td>{{ c.quantity }}</td><td>{{ c.claimed_at.replace('T',' ') }}</td></tr>{% else %}<tr><td colspan="5">No claims yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel history"><h2>Registered users</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
